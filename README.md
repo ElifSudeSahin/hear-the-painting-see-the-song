@@ -28,17 +28,18 @@ Three ways to play a picture: **Scan** (the picture left to right, exactly as it
 ## Files
 
 ```
-index.html  pictures.html  draw.html  songs.html     pages
-pictures.css  draw.css  songs.css  home.css  styles (pictures.css holds the shared look)
-engine.js                                 color -> note rules, scan, mood, fingerprint (no DOM)
-audio.js                                  the synths (Tone.js)
-pictures.js  draw.js  songs.js              page logic
-*.jpg                                     the five paintings (see below)
+index.html  pictures.html  draw.html  songs.html   pages (GitHub Pages needs index.html in the root)
+src/
+  pictures.css  draw.css  songs.css  home.css      styles (pictures.css holds the shared look)
+  engine.js                                        color -> note rules, scan, mood, fingerprint (no DOM)
+  audio.js                                         the synths (Tone.js)
+  pictures.js  draw.js  songs.js                   page logic
+images/                                            the five paintings (see below)
 ```
 
 ## The five paintings
 
-Put these files next to `pictures.html`. Names must match exactly.
+Put these files in the `images` folder. Names must match exactly.
 
 | File | Painting | Wikimedia Commons file page |
 |---|---|---|
@@ -48,7 +49,7 @@ Put these files next to `pictures.html`. Names must match exactly.
 | `the-kiss.jpg` | The Kiss, Klimt, 1907-08 | File:The_Kiss_-_Gustav_Klimt_-_Google_Cultural_Institute.jpg |
 | `pearl-earring.jpg` | Girl with a Pearl Earring, Vermeer, c. 1665 | Mauritshuis file on Commons |
 
-Search the file name on commons.wikimedia.org. Before publishing, open each page and check the **Licensing** box says public domain. To change the gallery, edit the `PAINTINGS` list at the top of `pictures.js`.
+Search the file name on commons.wikimedia.org. Before publishing, open each page and check the **Licensing** box says public domain. To change the gallery, edit the `PAINTINGS` list at the top of `src/pictures.js`.
 
 ## Run it on your computer
 
@@ -60,7 +61,7 @@ Do not double-click the HTML files: the browser then blocks reading the picture'
 ## Publish with GitHub Pages
 
 1. Create a new public repository on github.com (for example `hear-the-painting-see-the-song`).
-2. Upload all files from this folder, including the five `.jpg` files (Add file > Upload files, then Commit).
+2. Upload all files and folders (`src`, `images`), including the five `.jpg` files in `images` (Add file > Upload files, then Commit).
 3. Settings > Pages > Source: **Deploy from a branch**, Branch: `main`, folder `/ (root)`, Save.
 4. After a minute the site is at `https://elifsudesahin.github.io/hear-the-painting-see-the-song/`. Open it and test the Pictures page.
 

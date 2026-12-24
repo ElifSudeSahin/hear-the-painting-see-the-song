@@ -7,11 +7,11 @@
 // ============================================================
 
 // ---------- 1) The gallery ----------
-// To add a painting: put the image file in this folder and add a line here.
+// To add a painting: put the image file in the images folder and add a line here.
 // "words" is the written description: it is shown on the page and read aloud on request.
 const PAINTINGS = [
   {
-    file: "starry-night.jpg",
+    file: "images/starry-night.jpg",
     title: "The Starry Night",
     artist: "Vincent van Gogh",
     year: "1889",
@@ -19,7 +19,7 @@ const PAINTINGS = [
     words: "A swirling night sky over a quiet village. Deep blues fill most of the picture, with bright yellow stars and a glowing crescent moon. A tall, dark cypress tree rises on the left like a flame.",
   },
   {
-    file: "water-lilies.jpg",
+    file: "images/water-lilies.jpg",
     title: "Water Lilies",
     artist: "Claude Monet",
     year: "c. 1914-17",
@@ -27,7 +27,7 @@ const PAINTINGS = [
     words: "A pond seen up close, with no horizon. Soft, loose brushstrokes of blue, green and violet make up the water, with water lilies floating on the surface.",
   },
   {
-    file: "great-wave.jpg",
+    file: "images/great-wave.jpg",
     title: "The Great Wave off Kanagawa",
     artist: "Katsushika Hokusai",
     year: "c. 1831",
@@ -35,7 +35,7 @@ const PAINTINGS = [
     words: "A huge blue wave curls over three small fishing boats, its foam spreading like claws. Far away, a small snow-capped Mount Fuji sits under a pale sky. The colors are deep blue and cream.",
   },
   {
-    file: "the-kiss.jpg",
+    file: "images/the-kiss.jpg",
     title: "The Kiss",
     artist: "Gustav Klimt",
     year: "1907-08",
@@ -43,7 +43,7 @@ const PAINTINGS = [
     words: "Two lovers embrace on a patch of flowers. Their robes are covered in gold patterns, squares on his and circles and flowers on hers, against a shimmering gold background.",
   },
   {
-    file: "pearl-earring.jpg",
+    file: "images/pearl-earring.jpg",
     title: "Girl with a Pearl Earring",
     artist: "Johannes Vermeer",
     year: "c. 1665",
