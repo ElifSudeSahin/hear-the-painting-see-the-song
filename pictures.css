@@ -1,0 +1,243 @@
+/* ============================================================
+   Pictures page. Colors live in the variables below,
+   so changing the look of the whole page means changing these.
+   ============================================================ */
+:root {
+  --bg: #f6f1e7;        /* ivory page */
+  --card: #ebe3d2;      /* cards */
+  --paper: #e4dbc8;     /* behind the picture */
+  --ink: #2b2a33;       /* text */
+  --muted: #5e5a66;     /* secondary text */
+  --accent: #a8452a;    /* buttons, focus, active */
+  --on-accent: #fbf8f1; /* text on accent */
+  --line: #8c8676;      /* borders */
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+h1, h2 { font-family: "Fraunces", Georgia, serif; font-weight: 600; margin: 0; }
+h1 { font-size: 32px; line-height: 1.15; }
+h2 { font-size: 14px; font-family: "Inter", system-ui, sans-serif; color: var(--muted); margin-bottom: 8px; }
+p { margin: 0; }
+
+.muted { color: var(--muted); }
+.small { font-size: 14px; }
+
+/* A clear focus ring for keyboard users */
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, .explorer:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.skip {
+  position: absolute;
+  left: 16px;
+  top: -60px;
+  background: var(--accent);
+  color: var(--on-accent);
+  padding: 10px 16px;
+  border-radius: 8px;
+  z-index: 10;
+}
+.skip:focus { top: 12px; }
+
+/* ---------- Header ---------- */
+.top {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 32px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.brand {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 600;
+  font-size: 20px;
+  color: var(--ink);
+  text-decoration: none;
+}
+nav { display: flex; gap: 28px; font-size: 15px; }
+nav a { color: var(--muted); text-decoration: none; }
+nav a[aria-current="page"] { color: var(--accent); text-decoration: underline; text-underline-offset: 6px; }
+
+/* ---------- Layout ---------- */
+main { max-width: 1280px; margin: 0 auto; padding: 32px; }
+.layout { display: flex; gap: 40px; align-items: flex-start; }
+.left { flex: 1 1 780px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+.right { flex: 0 0 396px; display: flex; flex-direction: column; gap: 20px; }
+
+/* ---------- The picture ---------- */
+.stage-box {
+  background: var(--paper);
+  border-radius: 8px;
+  min-height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  overflow: hidden;
+}
+.stage { position: relative; line-height: 0; max-width: 100%; }
+#preview { max-width: 100%; height: auto; display: block; }
+
+.playhead {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 2px;
+  background: var(--accent);
+  box-shadow: 0 0 0 1px rgba(251, 248, 241, 0.7);
+  pointer-events: none;
+}
+.explorer { position: absolute; inset: 0; cursor: crosshair; touch-action: none; }
+.cursor {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  margin: -14px 0 0 -14px;
+  border-radius: 50%;
+  border: 3px solid var(--on-accent);
+  box-shadow: 0 0 0 2px var(--accent);
+  pointer-events: none;
+}
+
+/* ---------- Gallery thumbnails ---------- */
+.thumbs { display: flex; flex-wrap: wrap; gap: 12px; }
+.thumb {
+  width: 120px;
+  height: 84px;
+  position: relative;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--paper);
+  cursor: pointer;
+  font: 500 13px "Inter", system-ui, sans-serif;
+  color: #fff;
+}
+.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.thumb span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 14px 8px 6px;
+  text-align: left;
+  line-height: 1.2;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.75));
+}
+.thumb[aria-pressed="true"] { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.own {
+  width: 120px;
+  height: 84px;
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  position: relative;
+}
+.own input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+.own:focus-within { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+/* ---------- Buttons and controls ---------- */
+.buttons { display: flex; flex-direction: column; gap: 12px; }
+.btn {
+  font: 600 16px "Inter", system-ui, sans-serif;
+  border-radius: 999px;
+  cursor: pointer;
+  min-height: 52px;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.btn.primary { background: var(--accent); color: var(--on-accent); border: 0; min-height: 56px; font-size: 17px; }
+.btn.outline { background: transparent; color: var(--ink); border: 1px solid var(--muted); }
+.btn[aria-pressed="true"].outline { background: var(--ink); color: var(--bg); }
+.small-btn { min-height: 44px; padding: 0 18px; font-size: 15px; align-self: flex-start; }
+
+.progress-row { display: flex; justify-content: space-between; font-size: 14px; color: var(--muted); margin-bottom: 8px; }
+progress { display: block; width: 100%; height: 8px; accent-color: var(--accent); }
+
+fieldset { border: 0; padding: 0; margin: 0; }
+legend { padding: 0; margin-bottom: 8px; font-size: 14px; color: var(--muted); }
+.pills { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 46px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.pill:has(input:checked) { border-color: var(--accent); background: var(--card); }
+.pill input { accent-color: var(--accent); margin: 0; }
+
+.row { display: flex; gap: 16px; align-items: center; }
+.field { flex: 1; display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--muted); }
+.field input[type="range"] { width: 100%; accent-color: var(--accent); }
+.field select {
+  height: 44px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--ink);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0 8px;
+}
+
+.card { background: var(--card); border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+
+.now { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-height: 34px; }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--card);
+  font-size: 14px;
+}
+.dot { width: 12px; height: 12px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, 0.25); }
+
+footer { max-width: 1280px; margin: 0 auto; padding: 0 32px 40px; display: flex; flex-direction: column; gap: 4px; }
+
+/* ---------- Small screens: stack everything ---------- */
+@media (max-width: 960px) {
+  .layout { flex-direction: column; width: 100%; }
+  .left { flex: 0 0 auto; width: 100%; }
+  .right { flex: 0 0 auto; width: 100%; }
+  main, .top, footer { padding-left: 16px; padding-right: 16px; }
+}
+
+/* Visitors who asked their system for less motion get no smooth transitions (we use none yet, this keeps it that way) */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}

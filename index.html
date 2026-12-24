@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hear the Painting, See the Song</title>
+  <meta name="description" content="Hear famous paintings, and draw your own music with color. Made for people who cannot see a picture, and for everyone who is curious.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="pictures.css">
+  <link rel="stylesheet" href="home.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <a class="brand" href="index.html" aria-current="page">Hear the Painting, See the Song</a>
+    <nav aria-label="Main">
+      <a href="pictures.html">Pictures</a>
+      <a href="draw.html">Draw</a>
+      <a href="songs.html">Songs</a>
+    </nav>
+  </header>
+
+  <main id="main" class="home">
+    <section class="hero" aria-labelledby="hero-title">
+      <h1 id="hero-title">Hear the Painting, See the Song</h1>
+      <p class="lead">Every color has a note. Hear famous paintings, draw your own music, and see a song as a picture. A bridge between sight and sound, made for people who cannot see a picture, for people who cannot hear a song, and for anyone who is curious.</p>
+    </section>
+
+    <section class="choices" aria-label="Start here">
+      <a class="choice" href="pictures.html">
+        <h2>Pictures</h2>
+        <p>Pick a famous painting. Hear it from left to right, or explore it with your mouse, finger or arrow keys. Every painting comes with a written description you can have read aloud.</p>
+        <span class="go">Open Pictures</span>
+      </a>
+      <a class="choice" href="draw.html">
+        <h2>Draw</h2>
+        <p>Choose a color and draw. You hear each note as you go, then play back the whole picture. It also works with the keyboard alone.</p>
+        <span class="go">Open Draw</span>
+      </a>
+      <a class="choice" href="songs.html">
+        <h2>Songs</h2>
+        <p>Choose a song from your device and watch it turn into a picture, with a line that follows the music. Save the picture and listen to it again on the Pictures page.</p>
+        <span class="go">Open Songs</span>
+      </a>
+    </section>
+
+    <section class="info" aria-labelledby="rules-title">
+      <h2 id="rules-title">How color becomes sound</h2>
+      <p>One simple rule is used everywhere in the app, so a picture always sounds the same.</p>
+      <table>
+        <caption class="small muted">The five notes come from a pentatonic scale, so they always sound good together.</caption>
+        <thead>
+          <tr><th scope="col">Color family</th><th scope="col">Note</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Red, orange, yellow</th><td>C</td></tr>
+          <tr><th scope="row">Lime, green</th><td>D</td></tr>
+          <tr><th scope="row">Mint, cyan, sky blue</th><td>E</td></tr>
+          <tr><th scope="row">Blue, violet</th><td>G</td></tr>
+          <tr><th scope="row">Magenta, rose</th><td>A</td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li><strong>Vivid colors are loud.</strong> Pale colors are soft.</li>
+        <li><strong>High on the picture is a high note.</strong> Low is a deep note.</li>
+        <li><strong>White, grey and near-black are silent,</strong> so empty space never becomes noise.</li>
+      </ul>
+    </section>
+
+    <section class="info" aria-labelledby="access-title">
+      <h2 id="access-title">Built for eyes that cannot see and ears that cannot hear</h2>
+      <ul>
+        <li>Everything on Pictures works with the keyboard. Press H to hear the whole picture, E to explore, Esc to stop.</li>
+        <li>What you hear is also written out ("Dark blue, G3, low"), for screen readers and for deaf or hard-of-hearing visitors.</li>
+        <li>For deaf and hard-of-hearing visitors, Songs shows the music as a picture, with a written description and a color key.</li>
+        <li>No sound starts by itself. Sound begins only when you press a button.</li>
+        <li>Drawing without a mouse: on the canvas, arrow keys move, Space puts the pen down or up.</li>
+      </ul>
+      <p class="small muted">Honest limits: the descriptions were written by the author, not by an art historian, the app has been checked with keyboard-only use but not with every screen reader, and Songs finds notes automatically, so it works best on songs with a clear melody.</p>
+    </section>
+
+    <section class="info" aria-labelledby="privacy-title">
+      <h2 id="privacy-title">Your files stay with you</h2>
+      <p>Everything runs in your browser. There is no account and no server. A picture you load, a drawing you make or a song you choose is never uploaded.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p class="small muted">Made by Elif Sude Sahin for InnovArt 2027.</p>
+    <p class="small muted">Sound by <a href="https://tonejs.github.io/">Tone.js</a> (MIT licence). Fonts: Fraunces and Inter (SIL Open Font Licence). Paintings are in the public domain, images from Wikimedia Commons.</p>
+  </footer>
+</body>
+</html>

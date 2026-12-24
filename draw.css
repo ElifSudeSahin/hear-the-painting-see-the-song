@@ -1,0 +1,62 @@
+/* ============================================================
+   Draw page. Everything shared (colors, header, buttons,
+   sliders, cards) comes from pictures.css.
+   ============================================================ */
+
+.stage-box.paper { background: var(--paper); padding: 0; min-height: 0; }
+.stage { width: 100%; }
+
+#paper {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 780 / 520;
+  background: #fffdf8;          /* near-white: counts as silent in the engine */
+  cursor: crosshair;
+  touch-action: none;           /* drawing must not scroll the page */
+}
+#paper:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+
+/* Keyboard pen: a ring that follows the arrow keys; it fills when the pen is down */
+.cursor {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  margin: -14px 0 0 -14px;
+  border-radius: 50%;
+  border: 3px solid var(--ink);
+  box-shadow: 0 0 0 2px var(--on-accent);
+  pointer-events: none;
+}
+.cursor.down { background: var(--accent); }
+
+/* ---------- Color swatches ---------- */
+.colors { margin: 0; }
+.swatches { display: flex; flex-wrap: wrap; gap: 6px; }
+.swatch {
+  position: relative;
+  width: 48px;
+  height: 48px;                 /* touch target above 44 px */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.swatch input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+}
+.swatch .dot-big {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.25);
+  box-sizing: border-box;
+}
+.swatch:has(input:checked) .dot-big { box-shadow: 0 0 0 3px var(--bg), 0 0 0 6px var(--ink); }
+.swatch:has(input:focus-visible) .dot-big { outline: 3px solid var(--accent); outline-offset: 6px; }
+
+.tools { gap: 12px; }

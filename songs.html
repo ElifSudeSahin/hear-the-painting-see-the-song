@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Songs - Hear the Painting, See the Song</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="pictures.css">
+  <link rel="stylesheet" href="songs.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <a class="brand" href="index.html">Hear the Painting, See the Song</a>
+    <nav aria-label="Main">
+      <a href="pictures.html">Pictures</a>
+      <a href="draw.html">Draw</a>
+      <a href="songs.html" aria-current="page">Songs</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <div class="layout">
+
+      <!-- Left: the picture made from the song -->
+      <section class="left" aria-label="Picture of the song">
+        <div class="stage-box paper">
+          <div class="stage" id="stage">
+            <canvas id="art" role="img" aria-label="No song loaded yet."></canvas>
+            <div id="playhead" class="playhead" aria-hidden="true" hidden></div>
+          </div>
+        </div>
+
+        <div class="player" id="player-box" hidden>
+          <audio id="player" controls aria-label="Play the song"></audio>
+        </div>
+
+        <p class="small muted">How to read it: time runs from left to right. Each brush stroke is a stretch of one note: higher on the picture is a higher note, thicker is louder. The cream curls at the top show rhythm, the cream strands at the bottom show loudness. Colors are the same as everywhere else in the app.</p>
+      </section>
+
+      <!-- Right: controls and description -->
+      <section class="right" aria-label="Controls">
+        <div>
+          <h1>See the song</h1>
+          <p class="muted small">Choose a song from your device. It turns into a picture, right here in your browser.</p>
+        </div>
+
+        <div class="buttons">
+          <label class="btn primary file-btn">
+            <span>Choose a song</span>
+            <input id="file" type="file" accept="audio/*">
+          </label>
+          <button id="save-btn" class="btn outline" type="button" disabled>Save the picture (PNG)</button>
+        </div>
+
+        <div>
+          <div class="progress-row">
+            <span id="status" aria-live="polite">Choose an audio file (MP3, WAV, M4A or similar).</span>
+            <span id="time" class="muted" aria-hidden="true"></span>
+          </div>
+          <progress id="progress" value="0" max="1" aria-label="Analysis progress"></progress>
+        </div>
+
+        <section class="card" aria-labelledby="words-title">
+          <h2 id="words-title">In words</h2>
+          <p id="words">Nothing yet. After you choose a song, a short description appears here.</p>
+        </section>
+
+        <section class="card" aria-labelledby="key-title">
+          <h2 id="key-title">Colors in this picture</h2>
+          <ul id="key" class="key"></ul>
+        </section>
+
+        <p class="small muted">Your song stays on your device. It is not uploaded or stored. Files up to 80 MB work.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <p class="small muted">Pitches are matched to the nearest of the five notes the app uses (C, D, E, G, A), so a song looks simpler than it sounds.</p>
+  </footer>
+
+  <script src="engine.js"></script>
+  <script src="songs.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+/* Songs page. The shared look comes from pictures.css. */
+.stage-box.paper { background: var(--paper); padding: 0; min-height: 0; }
+.stage { width: 100%; }
+#art { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; background: #1c1a22; }
+
+.player audio { width: 100%; }
+.player { padding: 4px 0; }
+
+/* File picker styled as the primary button; the real input sits on top, invisible */
+.file-btn { position: relative; cursor: pointer; }
+.file-btn input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+.file-btn:focus-within { outline: 3px solid var(--accent); outline-offset: 3px; }
+.btn.primary.file-btn { color: var(--on-accent); }
+
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.key { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 16px; }
+.key li { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.key .dot { width: 14px; height: 14px; }

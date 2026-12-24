@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Draw - Hear the Painting, See the Song</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- pictures.css holds the shared look (colors, buttons, header). draw.css only adds what Draw needs. -->
+  <link rel="stylesheet" href="pictures.css">
+  <link rel="stylesheet" href="draw.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <a class="brand" href="index.html">Hear the Painting, See the Song</a>
+    <nav aria-label="Main">
+      <a href="pictures.html">Pictures</a>
+      <a href="draw.html" aria-current="page">Draw</a>
+      <a href="songs.html">Songs</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <div class="layout">
+
+      <!-- Left: the drawing canvas and the colors -->
+      <section class="left" aria-label="Canvas">
+        <div class="stage-box paper">
+          <div class="stage" id="stage">
+            <canvas id="paper" tabindex="0" role="application"
+                    aria-label="Drawing canvas. Draw with a mouse or finger. With the keyboard: arrow keys move, Space puts the pen down or up, hold Shift to move faster."></canvas>
+            <div id="playhead" class="playhead" aria-hidden="true" hidden></div>
+            <span id="cursor" class="cursor" aria-hidden="true" hidden></span>
+          </div>
+        </div>
+
+        <fieldset class="colors">
+          <legend>Color</legend>
+          <div id="swatches" class="swatches"></div>
+        </fieldset>
+
+        <div class="row tools">
+          <button id="undo-btn" class="btn outline small-btn" type="button">Undo</button>
+          <button id="clear-btn" class="btn outline small-btn" type="button">Clear canvas</button>
+        </div>
+
+        <p class="small muted">Draw higher on the canvas for higher notes, lower for deeper notes. White and grey stay silent.</p>
+      </section>
+
+      <!-- Right: buttons, status, settings -->
+      <section class="right" aria-label="Controls">
+        <div>
+          <h1>Draw and listen</h1>
+          <p class="muted small">Pick any color and shade. Each one has its own sound.</p>
+        </div>
+
+        <div class="buttons">
+          <button id="listen-btn" class="btn primary" type="button" aria-pressed="true">Listen while drawing: on</button>
+          <button id="whole-btn" class="btn outline" type="button" aria-pressed="false">
+            <span id="whole-label">Hear the whole picture</span>
+          </button>
+        </div>
+
+        <div>
+          <div class="progress-row">
+            <span id="status" aria-live="polite">Draw on the canvas. Each color has its own note.</span>
+            <span id="time" class="muted" aria-hidden="true"></span>
+          </div>
+          <progress id="progress" value="0" max="1" aria-label="Playback progress"></progress>
+        </div>
+
+        <p class="small muted">The whole picture plays as a scan, from left to right, exactly as drawn.</p>
+
+        <div class="row">
+          <label class="field">
+            <span>Shade: <output id="shade-out">medium</output></span>
+            <input type="range" id="shade" min="0" max="100" step="5" value="40">
+          </label>
+          <label class="field">
+            <span>Brush size: <output id="brush-out">16</output></span>
+            <input type="range" id="brush" min="4" max="40" step="2" value="16">
+          </label>
+        </div>
+
+        <section class="card" aria-labelledby="sounds-title">
+          <h2 id="sounds-title">This color sounds like</h2>
+          <p id="sounds"></p>
+        </section>
+
+        <div class="now" aria-hidden="true">
+          <span class="muted small">Right now</span>
+          <span id="chips" class="chips"></span>
+        </div>
+
+        <p class="small muted">Keys: H hear the whole picture, Esc stop all sound. On the canvas: arrow keys move, Space pen down or up.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <p class="small muted">Your drawing stays on your device. Nothing is uploaded.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/tone@14.7.77/build/Tone.js"></script>
+  <script src="engine.js"></script>
+  <script src="audio.js"></script>
+  <script src="draw.js"></script>
+</body>
+</html>
